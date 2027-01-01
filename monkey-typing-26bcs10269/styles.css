@@ -1,0 +1,368 @@
+/* ============================================================================
+   Type Master — Simple Dark Student Project Theme & Typing Styles
+   No gradients, blur filters, or heavy shadows — clean borders and readable type.
+   ============================================================================ */
+
+/* Authentic Monkeytype-inspired theme palettes (all 4 theme IDs preserved) */
+:root,
+[data-theme="serika-dark"] {
+  --bg: #323437;
+  --surface: #2c2e31;
+  --surface-hover: #3c3f42;
+  --border: #44474a;
+  --text: #d1d0c5;
+  --text-muted: #646669;
+  --text-sub: #9a9c9e;
+  --accent: #e2b714;
+  --accent-text: #1e1f21;
+  --correct: #d1d0c5;
+  --incorrect: #ca4754;
+  --extra: #7e2a33;
+  --caret: #e2b714;
+  --success: #7abf66;
+}
+
+[data-theme="dracula"] {
+  --bg: #282a36;
+  --surface: #21222c;
+  --surface-hover: #343746;
+  --border: #44475a;
+  --text: #f8f8f2;
+  --text-muted: #6272a4;
+  --text-sub: #9aa5cc;
+  --accent: #bd93f9;
+  --accent-text: #1e1f29;
+  --correct: #f8f8f2;
+  --incorrect: #ff5555;
+  --extra: #a83232;
+  --caret: #bd93f9;
+  --success: #50fa7b;
+}
+
+[data-theme="nord"] {
+  --bg: #2e3440;
+  --surface: #272c36;
+  --surface-hover: #3b4252;
+  --border: #434c5e;
+  --text: #eceff4;
+  --text-muted: #616e88;
+  --text-sub: #9aa5b8;
+  --accent: #88c0d0;
+  --accent-text: #1f242d;
+  --correct: #eceff4;
+  --incorrect: #bf616a;
+  --extra: #8c3f47;
+  --caret: #88c0d0;
+  --success: #a3be8c;
+}
+
+[data-theme="light"] {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-hover: #eaedf2;
+  --border: #d6dbe3;
+  --text: #1e232a;
+  --text-muted: #9aa2b1;
+  --text-sub: #5c6472;
+  --accent: #0969da;
+  --accent-text: #ffffff;
+  --correct: #1e232a;
+  --incorrect: #dc2626;
+  --extra: #991b1b;
+  --caret: #0969da;
+  --success: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+
+.font-mono-typing {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+/* Theme utility classes */
+.tm-bg {
+  background-color: var(--bg);
+}
+.tm-surface {
+  background-color: var(--surface);
+}
+.tm-border {
+  border-color: var(--border);
+}
+.tm-text {
+  color: var(--text);
+}
+.tm-muted {
+  color: var(--text-muted);
+}
+.tm-sub {
+  color: var(--text-sub);
+}
+.tm-accent {
+  color: var(--accent);
+}
+.tm-accent-bg {
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Simple flat buttons & toolbar controls */
+.mode-btn {
+  color: var(--text-sub);
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: color 0.12s ease, background-color 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.mode-btn:hover {
+  color: var(--text);
+  background-color: var(--surface-hover);
+}
+
+.mode-btn.active {
+  color: var(--accent);
+  background-color: var(--bg);
+  border-color: var(--accent);
+}
+
+.mode-btn:focus-visible,
+.icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon-btn {
+  color: var(--text-sub);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  transition: color 0.12s ease, background-color 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  background-color: var(--surface-hover);
+}
+
+.icon-btn.tab-armed {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Keep compact WPM / Accuracy boxes gently visible before typing starts */
+#live-stats.opacity-0 {
+  opacity: 0.55 !important;
+}
+
+/* Simple bordered box wrapping #words-viewport (keeps JS caret math exact) */
+.typing-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.35rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .typing-box {
+    padding: 1.65rem 2rem;
+  }
+}
+
+.typing-box:has(#words-viewport:not(.blurred)) {
+  border-color: var(--accent);
+}
+
+/* Typing viewport: clean 3-line area with room for descenders */
+#words-viewport {
+  position: relative;
+  height: calc(1.45rem * 1.75 * 3 + 0.45em + 10px);
+  overflow: hidden;
+  cursor: text;
+}
+
+@media (min-width: 640px) {
+  #words-viewport {
+    height: calc(1.65rem * 1.75 * 3 + 0.45em + 10px);
+  }
+}
+
+/* Simple dim instead of heavy blur filter when unfocused */
+#words-viewport.blurred #words-inner,
+#words-viewport.blurred #caret {
+  opacity: 0.3;
+}
+
+#words-inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  column-gap: 0.65em;
+  row-gap: 0.12em;
+  font-size: 1.45rem;
+  line-height: 1.75;
+  user-select: none;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  #words-inner {
+    font-size: 1.65rem;
+  }
+}
+
+/* Word & Letter states (classic clear colors: muted, green, red) */
+.word {
+  display: inline-flex;
+  position: relative;
+  border-bottom: 2px solid transparent;
+}
+
+.word.has-error {
+  border-bottom-color: var(--incorrect);
+}
+
+.letter {
+  position: relative;
+  color: var(--text-muted);
+}
+
+.letter.correct {
+  color: var(--correct);
+}
+
+.letter.incorrect {
+  color: var(--incorrect);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.letter.extra {
+  color: var(--extra);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.letter.current {
+  color: var(--text);
+}
+
+/* Simple thin vertical blinking caret (no glow) */
+#caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 1.2em;
+  background-color: var(--caret);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.06s linear;
+  z-index: 10;
+}
+
+#caret.blinking {
+  animation: caret-blink 1s steps(2, start) infinite;
+}
+
+#caret.hidden-caret {
+  opacity: 0 !important;
+  animation: none;
+}
+
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Simple focus message when #input-field blurs */
+#focus-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+#words-viewport.blurred #focus-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Visually hidden focusable text input */
+#input-field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Simple keyboard key hints */
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.4rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--text-sub);
+  border: 1px solid var(--border);
+}
+
+/* Simple theme dropdown menu */
+#theme-menu {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.theme-option {
+  color: var(--text-sub);
+}
+
+.theme-option:hover,
+.theme-option.active {
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+/* Simple stat boxes on typing and results screens */
+.stat-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #caret,
+  #words-inner {
+    transition: none !important;
+    animation: none !important;
+  }
+}
